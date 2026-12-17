@@ -1,0 +1,45 @@
+// storecaster.json for an app published everywhere.
+// Secrets are never written here: "env:NAME" reads an environment variable (or a GitHub secret).
+{
+  "app": { "name": "Hello", "packageName": "com.example.hello" },
+  "artifacts": {
+    "aab": "app/build/outputs/bundle/release/app-release.aab",
+    "apk": "app/build/outputs/apk/release/app-release.apk"
+  },
+  "releaseNotes": "release-notes",
+  "stores": {
+    "googlePlay": {
+      "serviceAccount": "env:PLAY_SERVICE_ACCOUNT_JSON",
+      "track": "production",
+      "rollout": 0.2
+    },
+    "amazon": {
+      "appId": "env:AMAZON_APP_ID",
+      "clientId": "env:AMAZON_CLIENT_ID",
+      "clientSecret": "env:AMAZON_CLIENT_SECRET"
+    },
+    "samsung": {
+      "contentId": "env:SAMSUNG_CONTENT_ID",
+      "serviceAccountId": "env:SAMSUNG_SERVICE_ACCOUNT_ID",
+      "privateKey": "env:SAMSUNG_PRIVATE_KEY",
+      "gms": true
+    },
+    "huawei": {
+      "clientId": "env:HUAWEI_CLIENT_ID",
+      "clientSecret": "env:HUAWEI_CLIENT_SECRET"
+    },
+    "indus": {
+      "apiKey": "env:INDUS_API_KEY"
+    },
+    "github": {
+      "repo": "env:GITHUB_REPOSITORY",
+      "token": "env:GITHUB_TOKEN"
+    },
+    "telegram": {
+      "botToken": "env:TELEGRAM_BOT_TOKEN",
+      "chatId": "@hello_app",
+      "caption": "{appName} {versionName} is out",
+      "pin": true
+    }
+  }
+}

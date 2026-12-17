@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Node ${{ matrix.node }} on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest]
+        node: [20, 22, 24]
+        include:
+          - os: macos-latest
+            node: 22
+          - os: windows-latest
+            node: 22
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm run lint
+      - run: npm test
+      - name: Package installs and runs
+        shell: bash
+        run: |
+          npm pack
+          npm install -g ./storecaster-*.tgz
+          storecaster --version
+          storecaster stores
+
+  action:
+    name: Action dry run
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Make a tiny test release
+        run: node scripts/make-sample.js sample
+      - id: sc
+        uses: ./
+        with:
+          working-directory: sample
+          stores: telegram
+          dry-run: 'true'
+        env:
+          TELEGRAM_BOT_TOKEN: '123456:not-a-real-token'
+          TELEGRAM_CHAT_ID: '@example'
+      - name: Check outputs
+        env:
+          OK: ${{ steps.sc.outputs.ok }}
+          REPORT: ${{ steps.sc.outputs.report }}
+        run: |
+          test "$OK" = "true"
+          test -f "$REPORT"
+          node -e "const r=require(process.env.REPORT); if (r.results[0].state !== 'dry-run') process.exit(1)"

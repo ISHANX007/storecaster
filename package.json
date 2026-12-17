@@ -1,0 +1,61 @@
+{
+  "name": "storecaster",
+  "version": "0.1.0",
+  "description": "Publish one Android release to Google Play, Amazon Appstore, Samsung Galaxy Store, Huawei AppGallery, Indus Appstore, GitHub Releases and Telegram with one command. Zero dependencies, CLI and GitHub Action.",
+  "type": "module",
+  "bin": {
+    "storecaster": "bin/storecaster.js"
+  },
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "action.yml",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    "docs",
+    "examples"
+  ],
+  "engines": {
+    "node": ">=20.10"
+  },
+  "scripts": {
+    "test": "node --test --test-concurrency=1 test/unit/*.test.js test/e2e/*.test.js",
+    "test:unit": "node --test --test-concurrency=1 test/unit/*.test.js",
+    "test:e2e": "node --test --test-concurrency=1 test/e2e/*.test.js",
+    "lint": "node scripts/lint.js"
+  },
+  "keywords": [
+    "android",
+    "app-store",
+    "google-play",
+    "amazon-appstore",
+    "galaxy-store",
+    "samsung",
+    "huawei-appgallery",
+    "indus-appstore",
+    "telegram",
+    "github-releases",
+    "release",
+    "publish",
+    "apk",
+    "aab",
+    "ci",
+    "github-action",
+    "fastlane-alternative"
+  ],
+  "author": "Ishan Nayak (https://github.com/ISHANX007)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ISHANX007/storecaster.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ISHANX007/storecaster/issues"
+  },
+  "homepage": "https://github.com/ISHANX007/storecaster#readme"
+}

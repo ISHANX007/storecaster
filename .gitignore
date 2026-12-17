@@ -1,0 +1,17 @@
+node_modules/
+*.log
+.env
+.env.*
+# your keys and run reports
+storecaster-report.json
+storecaster-report.md
+service-account*.json
+*-service-account.json
+*.jks
+*.keystore
+*.pem
+*.p8
+*.tmp
+.DS_Store
+coverage/
+*.tgz

@@ -1,0 +1,30 @@
+name: Bug report
+description: Something did not work
+labels: [bug]
+body:
+  - type: dropdown
+    id: store
+    attributes:
+      label: Which store?
+      multiple: true
+      options: [Google Play, Amazon Appstore, Samsung Galaxy Store, Huawei AppGallery, Indus Appstore, GitHub Releases, Telegram, Not store specific]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: The command you ran and what storecaster printed. Run with --verbose for more detail. Remove anything private; storecaster already masks keys.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+  - type: input
+    id: version
+    attributes:
+      label: storecaster version and system
+      placeholder: 0.1.0, Node 22, Termux / Ubuntu / GitHub Actions
+    validations:
+      required: true

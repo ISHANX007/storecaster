@@ -1,0 +1,3 @@
+- Faster start
+- Fixed login on Android 15
+- New dark theme

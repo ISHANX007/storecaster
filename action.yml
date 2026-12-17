@@ -1,0 +1,103 @@
+name: storecaster
+description: Publish one Android release to Google Play, Amazon, Samsung, Huawei, Indus, GitHub Releases and Telegram at once.
+author: Ishan Nayak
+branding:
+  icon: send
+  color: green
+
+inputs:
+  aab:
+    description: Path to the .aab file. Leave empty to use storecaster.json or the Gradle output folder.
+    required: false
+    default: ''
+  apk:
+    description: Path to the .apk file. Leave empty to use storecaster.json or the Gradle output folder.
+    required: false
+    default: ''
+  stores:
+    description: Only these stores, comma separated (play, amazon, samsung, huawei, indus, github, telegram). Empty means every store that is set up.
+    required: false
+    default: ''
+  notes:
+    description: Release notes folder, file or text.
+    required: false
+    default: ''
+  track:
+    description: Google Play track (production, beta, alpha, internal).
+    required: false
+    default: ''
+  rollout:
+    description: Google Play staged rollout, 0.1 or 10 for 10%.
+    required: false
+    default: ''
+  draft:
+    description: Save drafts and don't submit for review anywhere.
+    required: false
+    default: 'false'
+  dry-run:
+    description: Do every check and sign in, but upload nothing.
+    required: false
+    default: 'false'
+  force:
+    description: Publish even when checks fail (debug build, lower versionCode).
+    required: false
+    default: 'false'
+  config:
+    description: Path to storecaster.json.
+    required: false
+    default: ''
+  working-directory:
+    description: Folder to run in.
+    required: false
+    default: '.'
+
+outputs:
+  ok:
+    description: "'true' when no store failed."
+    value: ${{ steps.run.outputs.ok }}
+  published:
+    description: Stores that took the release, comma separated.
+    value: ${{ steps.run.outputs.published }}
+  failed:
+    description: Stores that failed, comma separated.
+    value: ${{ steps.run.outputs.failed }}
+  skipped:
+    description: Stores that were skipped, comma separated.
+    value: ${{ steps.run.outputs.skipped }}
+  report:
+    description: Path to the JSON report.
+    value: ${{ steps.run.outputs.report }}
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 22
+    - id: run
+      shell: bash
+      working-directory: ${{ inputs.working-directory }}
+      env:
+        SC_AAB: ${{ inputs.aab }}
+        SC_APK: ${{ inputs.apk }}
+        SC_STORES: ${{ inputs.stores }}
+        SC_NOTES: ${{ inputs.notes }}
+        SC_TRACK: ${{ inputs.track }}
+        SC_ROLLOUT: ${{ inputs.rollout }}
+        SC_DRAFT: ${{ inputs.draft }}
+        SC_DRY_RUN: ${{ inputs.dry-run }}
+        SC_FORCE: ${{ inputs.force }}
+        SC_CONFIG: ${{ inputs.config }}
+      run: |
+        args=(publish --yes)
+        [ -n "$SC_AAB" ] && args+=(--aab "$SC_AAB")
+        [ -n "$SC_APK" ] && args+=(--apk "$SC_APK")
+        [ -n "$SC_STORES" ] && args+=(--stores "$SC_STORES")
+        [ -n "$SC_NOTES" ] && args+=(--notes "$SC_NOTES")
+        [ -n "$SC_TRACK" ] && args+=(--track "$SC_TRACK")
+        [ -n "$SC_ROLLOUT" ] && args+=(--rollout "$SC_ROLLOUT")
+        [ -n "$SC_CONFIG" ] && args+=(--config "$SC_CONFIG")
+        [ "$SC_DRAFT" = "true" ] && args+=(--draft)
+        [ "$SC_DRY_RUN" = "true" ] && args+=(--dry-run)
+        [ "$SC_FORCE" = "true" ] && args+=(--force)
+        node "$GITHUB_ACTION_PATH/bin/storecaster.js" "${args[@]}"
